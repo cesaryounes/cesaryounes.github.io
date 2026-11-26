@@ -2,44 +2,467 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Numzies: maths games for kids</title>
-<meta name="description" content="Numzies: maths tricks and games for children aged 6 to 9. Free on Google Play, no ads.">
-<meta property="og:title" content="Numzies: maths games for kids"><meta property="og:description" content="Free on Google Play. No ads."><meta property="og:url" content="https://cesaryounes.github.io/numzies/"><meta property="og:image" content="https://cesaryounes.github.io/numzies/icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numzies: maths games and tricks for kids aged 6 to 9</title>
+<meta name="description" content="Numzies is a free maths app for children aged 6 to 9 on Android. Addition and subtraction, number bonds, times tables, fractions and 28 quick maths tricks, in a gentle adventure with no ads.">
+<meta name="theme-color" content="#FFD84D">
+<meta property="og:title" content="Numzies: maths games and tricks for kids aged 6 to 9">
+<meta property="og:description" content="Free on Google Play. No ads, ever.">
+<meta property="og:url" content="https://cesaryounes.github.io/numzies/">
+<meta property="og:image" content="https://cesaryounes.github.io/numzies/icon.png">
+<link rel="canonical" href="https://cesaryounes.github.io/numzies/">
 <link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Numzies: Maths Games for Kids",
+  "alternateName": "Numzies",
+  "operatingSystem": "Android",
+  "applicationCategory": "EducationalApplication",
+  "description": "A maths learning app for children aged 6 to 9: addition and subtraction, number bonds, times tables, fractions, telling the time and money, plus 28 short maths tricks such as Friends of 10, Count on and the times 9 trick. No ads, no chat, and children cannot buy anything.",
+  "url": "https://cesaryounes.github.io/numzies/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds",
+  "image": "https://cesaryounes.github.io/numzies/icon.png",
+  "screenshot": ["https://cesaryounes.github.io/numzies/img/map.webp", "https://cesaryounes.github.io/numzies/img/question.webp", "https://cesaryounes.github.io/numzies/img/trick.webp"],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "audience": { "@type": "PeopleAudience", "suggestedMinAge": 6, "suggestedMaxAge": 9 },
+  "educationalUse": "practice",
+  "teaches": ["addition", "subtraction", "number bonds", "times tables", "fractions", "place value", "telling the time", "money"],
+  "author": { "@type": "Person", "name": "Cesar Younes" }
+}
+</script>
 <style>
-  :root { --ink: #22275E; --plum: #7C4DDB; --yellow: #FFD84D; }
+  @font-face { font-family: Fr; src: url(fonts/fraunces-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: Fr; src: url(fonts/fraunces-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+  @font-face { font-family: Nu; src: url(fonts/nunito-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Nu; src: url(fonts/nunito-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: Nu; src: url(fonts/nunito-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+  @font-face { font-family: Cv; src: url(fonts/caveat-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+  :root {
+    --ink: #22275E; --soft: #4A4668; --muted: #6B6688; --plum: #7C4DDB; --plum-d: #5E35B8; --yellow: #FFD84D; --cream: #FFF8E6;
+    --rose: #E04F86; --sea: #1690B0; --green: #1E9E62; --gold: #E8A400; --orange: #E07A14; --line: #EFE4C8;
+    --pink-bg: #FFE3EC; --blue-bg: #DDF0FA; --green-bg: #DDF5E8; --gold-bg: #FFF1C7; --purple-bg: #ECE4FF; --orange-bg: #FFE9D2;
+    --shadow: 0 18px 40px rgba(43,37,80,.14); --ease: cubic-bezier(.22,1,.36,1); --pop: cubic-bezier(.34,1.6,.5,1);
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 16px;
-    background: radial-gradient(ellipse at 50% 30%, #FFF3B8 0%, var(--yellow) 60%); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; text-align: center; }
-  main { max-width: 420px; width: 100%; }
-  img { width: 132px; height: 132px; border-radius: 32px; box-shadow: 0 14px 30px rgba(80,55,20,.25); }
-  h1 { font: 700 34px/1.15 Georgia, 'Times New Roman', serif; margin: 22px 0 8px; letter-spacing: -.5px; }
-  p { margin: 0 0 26px; color: #3D3A5C; }
-  .btn { display: block; background: var(--plum); color: #fff; text-decoration: none; font-weight: 800; font-size: 21px;
-    padding: 18px 24px 20px; border-radius: 999px; box-shadow: 0 12px 26px rgba(43,37,80,.25); }
-  .btn:active { transform: translateY(2px); }
-  small { display: block; margin-top: 18px; color: #5A5375; }
-  small a { color: inherit; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 Nu, system-ui, -apple-system, Segoe UI, sans-serif; overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .serif { font-family: Fr, Georgia, serif; font-weight: 600; }
+  h1, h2, h3 { font-family: Fr, Georgia, serif; font-weight: 600; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: clamp(30px, 6.4vw, 46px); line-height: 1.08; }
+  h2 i, h1 i { color: var(--plum); }
+  .kicker { display: inline-block; font: 800 13px/1 Nu, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--plum);
+    background: var(--purple-bg); padding: 8px 14px; border-radius: 999px; margin-bottom: 14px; }
+  .sub { color: var(--soft); font-size: 18px; margin: 14px 0 0; max-width: 560px; }
+  section { padding: 72px 0; }
+  .center { text-align: center; } .center .sub { margin-left: auto; margin-right: auto; }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--plum); color: #fff; text-decoration: none;
+    font: 800 19px/1 Nu, sans-serif; padding: 19px 30px 20px; border-radius: 999px; box-shadow: 0 14px 30px rgba(94,53,184,.35), inset 0 -4px 0 rgba(0,0,0,.14);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(94,53,184,.42), inset 0 -4px 0 rgba(0,0,0,.14); }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn small { display: block; font: 700 12px/1 Nu, sans-serif; opacity: .85; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+  .btn .two { text-align: left; }
+
+  /* ---------- top bar ---------- */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 50; padding: 10px 0; transition: background .3s, box-shadow .3s; }
+  .top.solid { background: rgba(255,248,230,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 22px/1 Fr, Georgia, serif; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .top .mini { font: 800 15px/1 Nu, sans-serif; color: #fff; background: var(--plum); padding: 11px 18px; border-radius: 999px; text-decoration: none;
+    opacity: 0; pointer-events: none; transform: translateY(-6px); transition: all .3s var(--ease); }
+  .top.solid .mini { opacity: 1; pointer-events: auto; transform: none; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 104px 0 64px;
+    background: radial-gradient(900px 500px at 15% 0%, #FFF3B8 0%, rgba(255,243,184,0) 60%), radial-gradient(700px 600px at 100% 100%, #FFC94D 0%, rgba(255,201,77,0) 60%), var(--yellow); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 60px; background: var(--cream);
+    -webkit-mask: radial-gradient(120% 100% at 50% 100%, #000 60%, transparent 61%); mask: radial-gradient(120% 100% at 50% 100%, #000 60%, transparent 61%); }
+  .hero .wrap { display: grid; gap: 44px; align-items: center; position: relative; z-index: 2; }
+  @media (min-width: 880px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; } .hero { padding: 130px 0 90px; } }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.7); border: 1px solid rgba(34,39,94,.08);
+    padding: 8px 14px 8px 10px; border-radius: 999px; font: 800 14px/1 Nu, sans-serif; color: var(--ink); }
+  .chip b { background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 4px 9px; font-size: 12px; letter-spacing: .06em; }
+  .hero h1 { font-size: clamp(42px, 10.5vw, 70px); line-height: 1.02; margin: 18px 0 16px; }
+  .hero h1 .hl { position: relative; white-space: nowrap; color: var(--plum); font-style: italic; }
+  .hero h1 .hl svg { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .34em; overflow: visible; }
+  .hero h1 .hl path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s var(--ease) .7s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .hero .lead { font-size: 19px; color: #3D3A5C; margin: 0 0 26px; max-width: 520px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 22px 0 0; padding: 0; list-style: none; font: 800 15px/1.3 Nu, sans-serif; color: var(--ink); }
+  .trust li { display: flex; align-items: center; gap: 7px; }
+  .trust i { font-style: normal; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.75); font-size: 14px; }
+  .fine { margin: 14px 0 0; font-size: 14px; color: #5A5375; }
+
+  /* phone with the real app playing */
+  .stage { position: relative; display: grid; place-items: center; min-height: 520px; }
+  .phone { position: relative; width: min(290px, 74vw); aspect-ratio: 400 / 768; border-radius: 44px; background: var(--ink); padding: 11px;
+    box-shadow: 0 40px 80px rgba(80,55,20,.35), 0 0 0 2px rgba(255,255,255,.12) inset; rotate: 4deg; animation: float 7s ease-in-out infinite; z-index: 2; }
+  .phone video, .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; background: #FFF6DA; }
+  .phone::before { content: ''; position: absolute; top: 18px; left: 50%; width: 70px; height: 7px; margin-left: -35px; border-radius: 9px; background: rgba(255,255,255,.18); z-index: 3; }
+  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+  .sticker { position: absolute; z-index: 3; background: #fff; border-radius: 18px; padding: 10px 14px; box-shadow: var(--shadow);
+    font: 800 15px/1.2 Nu, sans-serif; display: flex; align-items: center; gap: 8px; white-space: nowrap; animation: bob 5s ease-in-out infinite; }
+  .sticker .e { font-size: 22px; }
+  .s1 { top: 9%; left: -2%; rotate: -6deg; } .s2 { top: 46%; right: -4%; rotate: 5deg; animation-delay: -1.6s; } .s3 { bottom: 8%; left: 2%; rotate: -3deg; animation-delay: -3.1s; }
+  @media (min-width: 560px) { .s1 { left: 6%; } .s2 { right: 4%; } .s3 { left: 10%; } }
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  .tiles span { position: absolute; z-index: 1; display: grid; place-items: center; width: 64px; height: 72px; border-radius: 18px; font: 700 40px/1 Fr, Georgia, serif;
+    box-shadow: 0 10px 22px rgba(80,55,20,.14); opacity: .9; animation: drift 9s ease-in-out infinite; }
+  .tiles span:nth-child(1) { top: 2%; right: 12%; background: var(--pink-bg); color: var(--rose); rotate: 12deg; }
+  .tiles span:nth-child(2) { bottom: 18%; right: 0; background: var(--blue-bg); color: var(--sea); rotate: -10deg; animation-delay: -2s; width: 54px; height: 60px; font-size: 32px; }
+  .tiles span:nth-child(3) { top: 30%; left: 0; background: var(--green-bg); color: var(--green); rotate: -14deg; animation-delay: -4s; width: 50px; height: 56px; font-size: 30px; }
+  .tiles span:nth-child(4) { bottom: 0; right: 30%; background: var(--purple-bg); color: var(--plum); rotate: 8deg; animation-delay: -6s; }
+  @keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 6px -14px; } }
+
+  /* ---------- try it ---------- */
+  .try { background: #fff; border-radius: 32px; box-shadow: var(--shadow); padding: 30px 20px 26px; max-width: 560px; margin: 32px auto 0; text-align: center; position: relative; overflow: hidden; }
+  .q { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 6px 0 22px; }
+  .card { display: grid; place-items: center; width: 74px; height: 86px; border-radius: 20px; font: 600 50px/1 Fr, Georgia, serif; }
+  .q .op { font: 600 36px/1 Fr, Georgia, serif; color: var(--muted); }
+  .c-pink { background: var(--pink-bg); color: var(--rose); } .c-blue { background: var(--blue-bg); color: var(--sea); } .c-green { background: var(--green-bg); color: var(--green); }
+  .c-gold { background: var(--gold-bg); color: var(--gold); } .c-purple { background: var(--purple-bg); color: var(--plum); } .c-orange { background: var(--orange-bg); color: var(--orange); }
+  .timer { width: 64px; height: 64px; margin: 0 auto 18px; position: relative; }
+  .timer svg { width: 100%; height: 100%; rotate: -90deg; }
+  .timer circle.run { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .timer.go circle.run { animation: tick 2s linear forwards; }
+  @keyframes tick { to { stroke-dashoffset: 1; } }
+  .timer span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 22px/1 Nu, sans-serif; }
+  .opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .opt { font: 800 26px/1 Nu, sans-serif; color: var(--ink); background: var(--cream); border: 2px solid var(--line); border-radius: 18px; padding: 16px 0;
+    cursor: pointer; transition: transform .15s var(--ease), background .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
+  .opt:hover { transform: translateY(-2px); border-color: var(--plum); }
+  .opt.right { background: var(--green-bg); border-color: var(--green); color: var(--green); animation: yay .5s var(--pop); }
+  .opt.wrong { background: var(--pink-bg); border-color: var(--rose); color: var(--rose); animation: no .4s; }
+  @keyframes yay { 40% { transform: scale(1.12); } }
+  @keyframes no { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .reveal-trick { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  .reveal-trick > div { overflow: hidden; }
+  .reveal-trick.open { grid-template-rows: 1fr; }
+  .how { margin-top: 20px; padding: 18px; border-radius: 20px; background: var(--gold-bg); text-align: left; }
+  .how p { margin: 0 0 6px; color: var(--ink); } .how .hand { font: 700 26px/1.2 Cv, cursive; color: var(--rose); }
+  .again { margin-top: 12px; background: none; border: 0; font: 800 15px/1 Nu, sans-serif; color: var(--plum); cursor: pointer; text-decoration: underline; }
+  .confetti { position: absolute; inset: 0; pointer-events: none; }
+  .confetti i { position: absolute; width: 9px; height: 14px; border-radius: 2px; top: 46%; left: 50%; opacity: 0; }
+  .confetti.boom i { animation: fly 1s var(--ease) forwards; }
+  @keyframes fly { 0% { opacity: 1; transform: translate(0,0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+
+  /* ---------- learn grid ---------- */
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); margin-top: 34px; }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .topic { border-radius: 24px; padding: 20px 18px 22px; transition: transform .3s var(--ease); }
+  .topic:hover { transform: translateY(-4px) rotate(-.5deg); }
+  .topic .e { font-size: 34px; line-height: 1; display: block; margin-bottom: 12px; }
+  .topic h3 { font-size: 21px; line-height: 1.15; margin-bottom: 6px; }
+  .topic p { margin: 0; font-size: 15px; color: var(--soft); line-height: 1.45; }
+
+  /* ---------- tricks rail ---------- */
+  .rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 16px 22px; margin: 30px -16px 0; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .trick { flex: 0 0 min(78%, 300px); scroll-snap-align: center; background: #fff; border-radius: 26px; padding: 22px; box-shadow: var(--shadow); position: relative; }
+  .trick .tag { font: 800 12px/1 Nu, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; display: inline-block; }
+  .trick h3 { font-size: 26px; margin: 14px 0 8px; }
+  .trick .eq { font: 600 30px/1.2 Fr, Georgia, serif; margin: 6px 0 10px; }
+  .trick .eq b { color: var(--rose); font-weight: 600; }
+  .trick p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.5; }
+  .rail-hint { text-align: center; font: 700 22px/1 Cv, cursive; color: var(--orange); margin-top: 4px; }
+
+  /* ---------- inside the app ---------- */
+  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 16px 24px; margin: 30px -16px 0; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots figure { margin: 0; flex: 0 0 min(58%, 230px); scroll-snap-align: center; }
+  .shots img { width: 100%; height: auto; border-radius: 26px; box-shadow: var(--shadow); }
+  @media (min-width: 980px) { .shots { justify-content: center; } }
+
+  /* ---------- parents ---------- */
+  .parents { background: var(--ink); color: #fff; border-radius: 36px; padding: 44px 22px; margin: 0 16px; position: relative; overflow: hidden; }
+  @media (min-width: 1112px) { .parents { margin: 0 auto; max-width: 1080px; } }
+  .parents::before { content: ''; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(124,77,219,.55), rgba(124,77,219,0) 70%); top: -120px; right: -120px; }
+  .parents h2 { color: #fff; position: relative; } .parents h2 i { color: var(--yellow); }
+  .parents .kicker { background: rgba(255,255,255,.12); color: var(--yellow); }
+  .pgrid { display: grid; gap: 14px; margin-top: 30px; position: relative; }
+  @media (min-width: 760px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+  .pitem { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 18px; }
+  .pitem .e { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: rgba(255,255,255,.1); }
+  .pitem b { display: block; font: 800 17px/1.3 Nu, sans-serif; margin-bottom: 3px; }
+  .pitem span { color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.45; }
+
+  /* ---------- faq ---------- */
+  .faq { max-width: 720px; margin: 30px auto 0; }
+  details { background: #fff; border-radius: 20px; margin-bottom: 10px; box-shadow: 0 6px 18px rgba(43,37,80,.06); overflow: hidden; }
+  summary { list-style: none; cursor: pointer; padding: 18px 20px; font: 800 17px/1.3 Nu, sans-serif; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--purple-bg); color: var(--plum); display: grid; place-items: center; font-size: 20px; transition: rotate .3s var(--ease); }
+  details[open] summary::after { rotate: 45deg; }
+  details p { margin: 0; padding: 0 20px 18px; color: var(--soft); }
+  details a { color: var(--plum); }
+
+  /* ---------- final ---------- */
+  .final { text-align: center; padding: 80px 0 120px; }
+  .final img.icon { width: 104px; height: 104px; border-radius: 26px; margin: 0 auto 22px; box-shadow: var(--shadow); animation: float 6s ease-in-out infinite; }
+  footer { text-align: center; font-size: 14px; color: var(--muted); padding: 0 16px 110px; }
+  @media (min-width: 760px) { footer { padding-bottom: 40px; } }
+
+  /* sticky install bar on phones */
+  .dock { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 22px; padding: 10px 10px 10px 12px;
+    box-shadow: 0 16px 40px rgba(43,37,80,.22); transform: translateY(140%); transition: transform .45s var(--ease); }
+  .dock.show { transform: none; }
+  .dock img { width: 42px; height: 42px; border-radius: 12px; }
+  .dock div { flex: 1; min-width: 0; line-height: 1.2; } .dock b { display: block; font: 800 16px/1.2 Nu, sans-serif; } .dock span { font-size: 13px; color: var(--muted); }
+  .dock a { flex: none; background: var(--plum); color: #fff; text-decoration: none; font: 800 15px/1 Nu, sans-serif; padding: 13px 18px; border-radius: 999px; }
+  @media (min-width: 760px) { .dock { display: none; } }
+
+  /* scroll reveal */
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; } .hero h1 .hl path { stroke-dashoffset: 0; }
+  }
 </style>
 </head>
 <body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.png" alt="" width="36" height="36">Numzies</a>
+    <a class="mini get" href="https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dbio_link%26utm_campaign%3Dget_numzies_page">Get it free</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="chip"><b>AGES 6–9</b> Maths that sticks, without the tears</span>
+      <h1>Maths practice that feels like <span class="hl">play<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="#E04F86" stroke-width="6" stroke-linecap="round" pathLength="1"/></svg></span></h1>
+      <p class="lead">Quick tricks and playful games that help your child stop counting on their fingers, and actually enjoy maths.</p>
+      <a class="btn get" id="heroBtn" href="https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dbio_link%26utm_campaign%3Dget_numzies_page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.5 2.6 13.9 12l-9.4 9.4c-.3-.2-.5-.6-.5-1V3.6c0-.4.2-.8.5-1Zm10.6 8.2L5.9 1.6l11.6 6.7-2.4 2.5Zm0 2.4 2.4 2.5L5.9 22.4l9.2-9.2Zm3.5-4.2 2.6 1.5c.7.4.7 1.4 0 1.8l-2.6 1.5-2.7-2.8 2.7-2Z"/></svg>
+        <span class="two"><small>Free on</small>Google Play</span>
+      </a>
+      <ul class="trust">
+        <li><i>🚫</i>No ads, ever</li>
+        <li><i>💬</i>No chat</li>
+        <li><i>🔒</i>Nothing to buy</li>
+        <li><i>👨‍👩‍👧</i>Whole family</li>
+      </ul>
+      <p class="fine">For Android phones and tablets. Not available on iPhone yet.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="tiles"><span>7</span><span>3</span><span>+</span><span>10</span></div>
+      <div class="phone">
+        <video autoplay muted loop playsinline preload="metadata" poster="img/app-poster.jpg"><source src="img/app.mp4" type="video/mp4"></video>
+      </div>
+      <div class="sticker s1"><span class="e">🤝</span>Friends of 10</div>
+      <div class="sticker s2"><span class="e">✨</span>Trick learned!</div>
+      <div class="sticker s3"><span class="e">⭐</span>3-step lessons</div>
+    </div>
+  </div>
+</div>
+
 <main>
-  <img src="icon.png" alt="Numzies app icon">
-  <h1>Maths practice that feels like play</h1>
-  <p>Quick maths tricks and games for children aged 6 to 9. Free, with no ads.</p>
-  <a class="btn" id="get" href="https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dbio_link%26utm_campaign%3Dget_numzies_page">Get Numzies on Google Play</a>
-  <script>
-    /* Play Console counts installs per utm_source. The Instagram bio uses this page as is (source = instagram);
-       other places can link to /numzies/?src=whatsapp (or facebook, tiktok...) to be counted separately. */
-    (function () {
-      var m = /[?&]src=([a-z0-9_-]{1,30})/i.exec(location.search);
-      if (!m) return;
-      var r = encodeURIComponent('utm_source=' + m[1].toLowerCase() + '&utm_medium=link&utm_campaign=get_numzies_page');
-      document.getElementById('get').href = 'https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds&referrer=' + r;
-    })();
-  </script>
-  <small>For Android phones and tablets · <a href="privacy/">Privacy</a></small>
+  <section id="try">
+    <div class="wrap center">
+      <span class="kicker rv">Try it with your child</span>
+      <h2 class="rv">Can your child solve this in <i>2 seconds?</i></h2>
+      <div class="try rv" id="tryBox">
+        <div class="confetti" id="confetti"></div>
+        <div class="timer" id="timer"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#F1E9D2" stroke-width="7"/><circle class="run" cx="32" cy="32" r="27" fill="none" stroke="#E04F86" stroke-width="7" stroke-linecap="round" pathLength="1"/></svg><span id="tLeft">2</span></div>
+        <div class="q"><span class="card c-pink">7</span><span class="op">+</span><span class="card c-blue">6</span><span class="op">+</span><span class="card c-green">3</span></div>
+        <div class="opts" id="opts"><button class="opt">15</button><button class="opt" data-ok>16</button><button class="opt">17</button><button class="opt">14</button></div>
+        <div class="reveal-trick" id="how"><div><div class="how">
+          <p class="hand" id="howHead">The trick: find the friends of 10 first!</p>
+          <p><b>7 and 3</b> make 10. Then 10 + 6 = <b>16</b>. No fingers needed.</p>
+          <p style="color:var(--soft);font-size:15px;margin:8px 0 0">Friends of 10 is one of 28 little tricks children learn in Numzies.</p>
+        </div><button class="again" id="again">Try again</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker rv">What children learn</span>
+      <h2 class="rv">Everything from <i>first sums</i> to times tables</h2>
+      <p class="sub rv">Steady practice of what children learn at school, from the first sums up to Year 4 to 5 (Grade 4). A short level check starts every child in the right place.</p>
+      <div class="grid">
+        <div class="topic c-pink rv"><span class="e">➕</span><h3>Adding &amp; taking away</h3><p>From first sums to 3-digit numbers</p></div>
+        <div class="topic c-blue rv"><span class="e">🤝</span><h3>Number bonds</h3><p>Pairs that make 10, and place value</p></div>
+        <div class="topic c-green rv"><span class="e">✖️</span><h3>Times tables</h3><p>And skip counting, step by step</p></div>
+        <div class="topic c-gold rv"><span class="e">🍕</span><h3>Fractions</h3><p>Fractions and shapes, with pictures</p></div>
+        <div class="topic c-purple rv"><span class="e">🕒</span><h3>Time &amp; money</h3><p>Everyday maths in Everyday Town</p></div>
+        <div class="topic c-orange rv"><span class="e">📏</span><h3>Measuring</h3><p>Measuring and simple graphs</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <span class="kicker rv">28 quick tricks</span>
+      <h2 class="rv">The tricks that make maths <i>click</i></h2>
+      <p class="sub rv">Each trick is a short 3-step picture lesson. Then your child tries it, with a gentle hint after a wrong answer.</p>
+      <div class="rail">
+        <article class="trick rv"><span class="tag c-pink">Ages 6–7</span><h3>Friends of 10</h3><div class="eq">7 + <b>3</b> = 10</div><p>Five pairs that make 10. Once known, adding gets so much faster.</p></article>
+        <article class="trick rv"><span class="tag c-gold">Ages 6–7</span><h3>Count on</h3><div class="eq">8 → 9, 10, <b>11</b></div><p>Start at the big number and count up the small one. 3 + 8 without fingers.</p></article>
+        <article class="trick rv"><span class="tag c-blue">Ages 6–7</span><h3>Doubles</h3><div class="eq">4 + 4 = <b>8</b></div><p>Two hands, two feet. Doubles are the fastest facts to remember.</p></article>
+        <article class="trick rv"><span class="tag c-green">Ages 6–7</span><h3>Make a ten</h3><div class="eq">8 + 7 = 10 + 5 = <b>15</b></div><p>Give 2 from the 7 to the 8 to make a full 10, then add what is left.</p></article>
+        <article class="trick rv"><span class="tag c-purple">Ages 8–9</span><h3>The × 9 trick</h3><div class="eq">7 × 9 = 70 − 7 = <b>63</b></div><p>Times 10, then take one away. And the digits always add up to 9.</p></article>
+      </div>
+      <p class="rail-hint">swipe for more →</p>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap center">
+      <span class="kicker rv">Inside the app</span>
+      <h2 class="rv">An adventure they <i>ask</i> to play</h2>
+      <p class="sub rv">Clear King Muddle's fog island by island, hatch and care for a number pet, free 110 funny monsters, and earn mini games by doing maths.</p>
+    </div>
+    <div class="wrap">
+      <div class="shots">
+        <figure class="rv"><img src="img/map.webp" alt="The Numzies island map" loading="lazy" width="540" height="960"></figure>
+        <figure class="rv"><img src="img/question.webp" alt="A Numzies maths question" loading="lazy" width="540" height="960"></figure>
+        <figure class="rv"><img src="img/games.webp" alt="Numzies mini games" loading="lazy" width="540" height="960"></figure>
+        <figure class="rv"><img src="img/parents.webp" alt="The Numzies progress view for parents" loading="lazy" width="540" height="960"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="parents rv">
+      <span class="kicker">Made for parents</span>
+      <h2>Screen time you can <i>feel good</i> about</h2>
+      <div class="pgrid">
+        <div class="pitem"><span class="e">🚫</span><div><b>No ads, ever</b><span>No pop-ups, no chat, no links out of the app for children, and children cannot buy anything.</span></div></div>
+        <div class="pitem"><span class="e">👨‍👩‍👧‍👦</span><div><b>One app for the whole family</b><span>Each child gets their own buddy, levels and progress.</span></div></div>
+        <div class="pitem"><span class="e">🔄</span><div><b>Both parents see the same progress</b><span>Family sync with no account, no email and no password.</span></div></div>
+        <div class="pitem"><span class="e">📈</span><div><b>A clear progress view</b><span>What your child can do, what they are learning now and where they need a hand.</span></div></div>
+        <div class="pitem"><span class="e">⏱️</span><div><b>Daily goals and time limits</b><span>Games are earned by doing maths, never the other way round.</span></div></div>
+        <div class="pitem"><span class="e">🧠</span><div><b>Mistakes come back later</b><span>Questions your child missed return for another go, so learning sticks.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <span class="kicker rv">Questions</span>
+      <h2 class="rv">Parents often <i>ask</i></h2>
+    </div>
+    <div class="wrap">
+      <div class="faq">
+        <details class="rv"><summary>Is Numzies free?</summary><p>Yes. Numzies is free to download on Google Play and has no ads.</p></details>
+        <details class="rv"><summary>What ages is it for?</summary><p>Children aged 6 to 9. A short level check places each child at the right level, and confident children can skip ahead.</p></details>
+        <details class="rv"><summary>Is it on iPhone?</summary><p>Not yet. Numzies is available for Android phones and tablets.</p></details>
+        <details class="rv"><summary>Is it safe for my child?</summary><p>There are no ads, no chat and no purchases for children. Read the <a href="privacy/">privacy policy</a> for what the app stores.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <img class="icon rv" src="icon.png" alt="Numzies app icon" width="104" height="104">
+      <h2 class="rv">A few minutes a day.<br><i>Real</i> maths confidence.</h2>
+      <p class="sub rv" style="margin:14px auto 28px">Free on Google Play, with no ads.</p>
+      <a class="btn get rv" href="https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dbio_link%26utm_campaign%3Dget_numzies_page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.5 2.6 13.9 12l-9.4 9.4c-.3-.2-.5-.6-.5-1V3.6c0-.4.2-.8.5-1Zm10.6 8.2L5.9 1.6l11.6 6.7-2.4 2.5Zm0 2.4 2.4 2.5L5.9 22.4l9.2-9.2Zm3.5-4.2 2.6 1.5c.7.4.7 1.4 0 1.8l-2.6 1.5-2.7-2.8 2.7-2Z"/></svg>
+        <span class="two"><small>Free on</small>Google Play</span>
+      </a>
+    </div>
+  </section>
 </main>
+
+<footer>Numzies by Cesar Younes · <a href="privacy/">Privacy</a></footer>
+
+<div class="dock" id="dock">
+  <img src="icon.png" alt="" width="42" height="42">
+  <div><b>Numzies</b><span>Free · No ads · Ages 6–9</span></div>
+  <a class="get" href="https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dbio_link%26utm_campaign%3Dget_numzies_page">Get it free</a>
+</div>
+
+<script>
+  /* Play Console counts installs per utm_source. The Instagram bio uses this page as is (source = instagram);
+     other places can link to /numzies/?src=whatsapp (or facebook, tiktok...) to be counted separately. */
+  (function () {
+    var m = /[?&]src=([a-z0-9_-]{1,30})/i.exec(location.search);
+    if (!m) return;
+    var r = encodeURIComponent('utm_source=' + m[1].toLowerCase() + '&utm_medium=link&utm_campaign=get_numzies_page');
+    document.querySelectorAll('a.get').forEach(function (a) { a.href = 'https://play.google.com/store/apps/details?id=com.cesaryounes.mathworlds&referrer=' + r; });
+  })();
+
+  /* top bar turns solid and the phone dock slides in once the hero button scrolls away */
+  (function () {
+    var top = document.getElementById('top'), dock = document.getElementById('dock'), hero = document.getElementById('heroBtn');
+    function onScroll() {
+      var past = hero.getBoundingClientRect().bottom < 0;
+      top.classList.toggle('solid', window.scrollY > 40);
+      dock.classList.toggle('show', past && (window.innerHeight + window.scrollY) < document.body.scrollHeight - 160);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  })();
+
+  /* reveal on scroll */
+  (function () {
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e, i) { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
+  })();
+
+  /* the 2-second challenge */
+  (function () {
+    var box = document.getElementById('tryBox'), timer = document.getElementById('timer'), left = document.getElementById('tLeft');
+    var opts = document.querySelectorAll('.opt'), how = document.getElementById('how'), head = document.getElementById('howHead');
+    var conf = document.getElementById('confetti'), again = document.getElementById('again'), done = false, t1;
+    var cols = ['#E04F86', '#7C4DDB', '#1E9E62', '#FFB800', '#1690B0'];
+    for (var i = 0; i < 26; i++) {
+      var c = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 110 + Math.random() * 140;
+      c.style.background = cols[i % 5];
+      c.style.setProperty('--x', Math.cos(a) * d + 'px'); c.style.setProperty('--y', Math.sin(a) * d - 60 + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      conf.appendChild(c);
+    }
+    function start() {
+      done = false; how.classList.remove('open'); conf.classList.remove('boom'); left.textContent = '2';
+      opts.forEach(function (o) { o.classList.remove('right', 'wrong'); });
+      timer.classList.remove('go'); void timer.offsetWidth; timer.classList.add('go');
+      clearTimeout(t1); t1 = setTimeout(function () { if (!done) left.textContent = '1'; }, 1000);
+      setTimeout(function () { if (!done) left.textContent = '⏰'; }, 2000);
+    }
+    function finish(ok) {
+      done = true; how.classList.add('open'); timer.classList.remove('go');
+      head.textContent = ok ? 'Yes, 16! Here is the trick behind it:' : 'It is 16. Here is the trick:';
+      if (ok) { left.textContent = '🎉'; void conf.offsetWidth; conf.classList.add('boom'); } else { left.textContent = '💡'; }
+    }
+    opts.forEach(function (o) {
+      o.addEventListener('click', function () {
+        if (done) return;
+        var ok = o.hasAttribute('data-ok');
+        o.classList.add(ok ? 'right' : 'wrong');
+        if (!ok) document.querySelector('.opt[data-ok]').classList.add('right');
+        finish(ok);
+      });
+    });
+    again.addEventListener('click', start);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { start(); io.disconnect(); } }, { threshold: .6 });
+      io.observe(box);
+    } else start();
+  })();
+</script>
 </body>
 </html>
